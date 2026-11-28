@@ -1,8 +1,8 @@
-# Privacy Policy — RIA
+# Privacy Policy — LIA
 
 **Effective date:** 20 October 2026
 
-RIA (short for "Reis in Afrikaans", "the app") is an Afrikaans phonics and reading app for children, developed by Garth Fransman ("we", "us"). This policy explains what information the app handles. The short version: **we do not collect, transmit, or share any personal information.**
+LIA (short for "Leer Lees in Afrikaans", "the app") is an Afrikaans phonics and reading app for children, developed by Garth Fransman ("we", "us"). This policy explains what information the app handles. The short version: **we do not collect, transmit, or share any personal information.**
 
 ## Information we collect
 
@@ -12,7 +12,7 @@ None. The app has no accounts, no sign-in, no advertising, no analytics, and no 
 
 The app stores the following **only on your device**, and it never leaves the device:
 
-- **Learning progress** (for example, which lessons are unlocked or completed) and app settings such as text size.
+- **Learning progress** (for example, which lessons are unlocked or completed) and app settings such as sound on/off.
 - **Voice recordings.** If a child uses the "record yourself" feature, the app asks for microphone permission, records a short clip, and saves it in the app's private storage so it can be played back. Recordings are not uploaded or shared. You can remove them at any time by clearing the app's storage or uninstalling the app.
 
 ## Permissions
@@ -21,7 +21,7 @@ The app stores the following **only on your device**, and it never leaves the de
 
 ## Text-to-speech
 
-The app uses your device's built-in text-to-speech engine to read words aloud. This is provided by your operating system (for example, Google or Apple speech services) and is subject to that provider's own privacy policy. The app does not send text or audio to us.
+The app uses your device's built-in text-to-speech engine to read words aloud. Most speech in the app is pre-recorded and bundled with the app; for any line without a recording, the device's text-to-speech is used. This is provided by your operating system (for example, Google speech services) and is subject to that provider's own privacy policy. The app does not send text or audio to us.
 
 ## Children's privacy
 

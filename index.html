@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIA – Leer Lees in Afrikaans</title>
+<meta name="description" content="LIA is 'n Afrikaanse leer-lees-app vir kinders: klanke, woorde, stories, rympies en speletjies, alles hardop voorgesê.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a bright, friendly poster for parents of young readers
+   IDEA the app's own classroom wall: chalk-bright teal, gold and coral fields with LIA lettering
+   PICTURE a fan of real app screens standing on three colour arcs
+   COLOUR cream ground, teal leads, gold supports, coral accent, navy ink
+   TYPE TeachersPet (the app's font) for display + Nunito for text
+   LAYOUT laptop: words left, phone fan right over the arcs; phone: words, fan, button */
+@font-face{font-family:"TeachersPet";src:url(fonts/TeachersPet-Regular.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#14102a);--ink:light-dark(#190241,#f6f1ff);--soft:light-dark(#4a3f66,#cfc6e6);--card:light-dark(#ffffff,#211a3d);--teal:#30c0b5;--gold:#fcb902;--coral:#f08987;--navy:#190241;--line:light-dark(#eadfca,#342b55)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:TeachersPet,Nunito,sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.nav img{height:40px;width:auto}
+.nav nav{display:flex;gap:6px 22px;flex-wrap:wrap;margin-left:auto;font-weight:700;font-size:15px}
+.nav nav a{text-decoration:none;padding:8px 0}
+.nav nav a:hover{color:var(--teal)}
+.hero{position:relative;overflow:hidden;padding-top:clamp(32px,5vw,72px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,76px)}
+.hero h1 .l{color:var(--teal)}.hero h1 .i{color:var(--gold)}.hero h1 .a{color:var(--coral)}
+.lede{font-size:clamp(18px,1.7vw,21px);color:var(--soft);margin:18px 0 28px;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:10px 24px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border:0;font-size:17px}
+.btn svg{width:28px;height:28px}
+.btn small{display:block;font-weight:600;font-size:12px;opacity:.8}
+.btn span{line-height:1.2;text-align:left}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.stage{position:relative;height:clamp(440px,52vw,640px)}
+.arc{position:absolute;border-radius:50% 50% 0 0;left:50%;bottom:0;transform:translateX(-50%)}
+.arc.c{width:118%;height:92%;background:var(--coral)}
+.arc.g{width:94%;height:76%;background:var(--gold)}
+.arc.t{width:70%;height:60%;background:var(--teal)}
+.phone{position:absolute;bottom:-8%;width:clamp(150px,19vw,250px);aspect-ratio:540/1158;border-radius:30px;background:#1c1828;padding:9px;box-shadow:0 24px 40px -18px rgba(25,2,65,.55)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:22px}
+.phone.m{left:50%;transform:translateX(-50%);z-index:2;bottom:-4%}
+.phone.left{left:6%;transform:rotate(-8deg);bottom:-12%}
+.phone.right{right:6%;transform:rotate(8deg);bottom:-12%}
+@media(prefers-reduced-motion:no-preference){.phone.m{animation:float 5s ease-in-out infinite}}
+@keyframes float{50%{transform:translateX(-50%) translateY(-10px)}}
+.facts{background:var(--teal);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:20px;text-align:center}
+.facts b{display:block;font-family:TeachersPet,sans-serif;font-weight:400;font-size:clamp(40px,5vw,56px);line-height:1}
+.facts span{font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head p{color:var(--soft);max-width:36em}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--teal);background:var(--card);color:var(--teal);font-size:22px;cursor:pointer}
+.arrows button:hover{background:var(--teal);color:#fff}
+.arrows button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gallery{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.card{flex:0 0 clamp(230px,24vw,280px);scroll-snap-align:start;border-radius:28px;padding:22px 20px 0;color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.card h3{margin-bottom:18px;min-height:2.2em}
+.card.gold{color:var(--navy)}
+.card .shot{border-radius:24px 24px 0 0;background:#1c1828;padding:8px 8px 0;margin-top:auto}
+.card .shot img{border-radius:17px 17px 0 0;aspect-ratio:540/880;object-fit:cover;object-position:top;width:100%}
+.teal{background:var(--teal)}.gold{background:var(--gold)}.coral{background:var(--coral)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.step svg{width:64px;height:64px;margin-bottom:14px}
+.step h3{margin-bottom:8px}
+.step p{color:var(--soft);font-size:16px}
+.parents .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.parents{background:light-dark(#fff,#1a1534)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ticks li{background:var(--bg);border-radius:20px;padding:18px 18px 18px 58px;position:relative}
+.ticks li::before{content:"";position:absolute;left:18px;top:20px;width:26px;height:26px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ticks b{display:block}
+.ticks span{color:var(--soft);font-size:15px}
+.cta{background:var(--gold);color:var(--navy)}
+.cta .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta h2{max-width:14em}
+footer{background:var(--navy);color:#e9e3ff;font-size:15px}
+footer .wrap{display:flex;gap:16px 40px;flex-wrap:wrap;align-items:center}
+footer img{height:36px;width:auto;background:#fff8ec;border-radius:10px;padding:4px 8px}
+footer a{color:#fff}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.parents .wrap{grid-template-columns:1fr}}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.stage{height:clamp(380px,110vw,520px)}.phone{width:clamp(130px,36vw,200px)}.nav nav{display:none}}
+@media(max-width:560px){.ticks{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a href="#bo" aria-label="LIA tuis"><img src="img/lia.png" alt="LIA"></a>
+    <nav aria-label="Hoofkieslys">
+      <a href="#kenmerke">Kenmerke</a>
+      <a href="#les">Hoe 'n les werk</a>
+      <a href="#ouers">Vir ouers</a>
+      <a href="privacy.html">Privaatheid</a>
+    </nav>
+  </div>
+</header>
+
+<main id="bo">
+  <section class="band hero">
+    <div class="wrap">
+      <div>
+        <h1><span class="l">L</span>eer Lees <span class="i">i</span>n <span class="a">A</span>frikaans</h1>
+        <p class="lede">'n Kleurvolle klanke-app vir kinders wat leer lees. Elke klank, instruksie en storie word hardop voorgesê, so selfs kinders wat nog nie kan lees nie, kan op hul eie speel en leer.</p>
+        <a class="btn" href="#kry">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#30c0b5" d="M4 2.6 13.3 12 4 21.4c-.4-.2-.6-.6-.6-1.1V3.7c0-.5.2-.9.6-1.1Z"/><path fill="#fcb902" d="m16.4 15.1-3.1-3.1 3.1-3.1 3.6 2c1 .6 1 1.6 0 2.2l-3.6 2Z"/><path fill="#f08987" d="M13.3 12 4 21.4c.3.2.8.2 1.3 0l11.1-6.3-3.1-3.1Z"/><path fill="#fff" d="M13.3 12 16.4 8.9 5.3 2.6c-.5-.3-1-.2-1.3 0L13.3 12Z"/></svg>
+          <span><small>Binnekort op</small>Google Play</span>
+        </a>
+        <p class="note">Vir Android-fone en -tablette. Geen advertensies, geen aankope in die app.</p>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="arc c"></div><div class="arc g"></div><div class="arc t"></div>
+        <div class="phone left"><img src="img/s5.jpg" alt=""></div>
+        <div class="phone right"><img src="img/s7.jpg" alt=""></div>
+        <div class="phone m"><img src="img/s1.jpg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band facts" aria-label="LIA in syfers">
+    <div class="wrap">
+      <p><b>40</b><span>klanke, van a tot oei</span></p>
+      <p><b>10</b><span>aktiwiteite per klank</span></p>
+      <p><b>40</b><span>vriende om te ontmoet</span></p>
+      <p><b>148</b><span>plakkers om te versamel</span></p>
+    </div>
+  </section>
+
+  <section class="band" id="kenmerke">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Alles wat 'n jong leser nodig het</h2>
+          <p>Van die eerste klank tot die eerste storie: luister, skryf, klink uit, lees en speel.</p>
+        </div>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Vorige">&#8592;</button>
+          <button type="button" id="next" aria-label="Volgende">&#8594;</button>
+        </div>
+      </div>
+      <div class="gallery" id="gallery" tabindex="0" aria-label="Skermkiekies van die app"></div>
+    </div>
+  </section>
+
+  <section class="band" id="les" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>Hoe 'n les werk</h2><p>Elke klank is een vrolike reis, sonder ingewikkelde kieslyste.</p></div>
+      <div class="steps">
+        <div class="step">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="38" rx="6" fill="#8a5a33"/><rect x="11" y="15" width="42" height="28" rx="3" fill="#2f6b55"/><path d="M27 37V21h7a5 5 0 0 1 0 10h-7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><rect x="24" y="48" width="4" height="10" fill="#8a5a33"/><rect x="36" y="48" width="4" height="10" fill="#8a5a33"/></svg>
+          <h3>Ontmoet die klank</h3>
+          <p>Die eend-onderwyser skryf die klank op die swartbord en sê dit duidelik voor.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#30c0b5"/><path d="M32 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fcb902"/></svg>
+          <h3>Tien aktiwiteite</h3>
+          <p>Skryf, klink uit, flitswoorde, rymwoorde en meer. Elke aktiwiteit gaan vanself voort.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="28" width="48" height="26" rx="4" fill="#c8812f"/><path d="M8 30a24 16 0 0 1 48 0z" fill="#e0993d"/><rect x="8" y="27" width="48" height="5" fill="#fcb902"/><rect x="28" y="30" width="8" height="10" rx="2" fill="#fcb902"/><circle cx="20" cy="14" r="3" fill="#f08987"/><circle cx="46" cy="12" r="2.5" fill="#30c0b5"/></svg>
+          <h3>Skatkis en plakkers</h3>
+          <p>Na elke rondte maak die kind 'n skatkis oop en kry nuwe plakkers vir die plakkerboek.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#f08987"/><circle cx="24" cy="30" r="4" fill="#190241"/><circle cx="40" cy="30" r="4" fill="#190241"/><path d="M23 41q9 8 18 0" fill="none" stroke="#190241" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="14" r="7" fill="#f08987"/><circle cx="46" cy="14" r="7" fill="#f08987"/></svg>
+          <h3>'n Nuwe vriend</h3>
+          <p>Elke klaar klank stel 'n nuwe karakter in Ons Stad voor, met 'n prettige feit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band parents" id="ouers">
+    <div class="wrap">
+      <div>
+        <h2>Vir ouers en onderwysers</h2>
+        <p class="lede">LIA volg die bekende klanke-benadering: kinders leer eers die klanke, voeg dit saam tot woorde en lees dan sinne en stories. U sien presies waar u kind is.</p>
+      </div>
+      <ul class="ticks">
+        <li><b>Alles word voorgesê</b><span>Instruksies, titels, woorde en stories word hardop gelees.</span></li>
+        <li><b>Vorderingsblad</b><span>Die Vir ouers-blad wys elke klank: klaar, besig of nog nie begin.</span></li>
+        <li><b>Veilig en privaat</b><span>Geen rekening, geen advertensies, geen opsporing. Vordering bly op die toestel.</span></li>
+        <li><b>Hoor jouself</b><span>Kinders kan hulself opneem en terugluister om hul uitspraak te oefen.</span></li>
+        <li><b>Klank aan of af</b><span>Skakel die stem en klankeffekte apart aan of af in die ouer-kieslys.</span></li>
+        <li><b>Ouerslot</b><span>Die instellings is agter 'n hou-en-druk-knoppie, buite klein vingers se bereik.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band cta" id="kry">
+    <div class="wrap">
+      <h2>LIA kom binnekort na Google Play</h2>
+      <p style="max-width:28em;font-weight:700">Vrae of voorstelle? Stuur 'n e-pos na <a href="mailto:garth.fransman@gmail.com">garth.fransman@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band" style="padding-block:32px">
+  <div class="wrap">
+    <img src="img/lia.png" alt="LIA">
+    <span>Leer Lees in Afrikaans &copy; 2026 Garth Fransman</span>
+    <a href="privacy.html">Privaatheidsbeleid</a>
+    <span>garth.fransman@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+{
+  const shots = [
+    ['s1', "Leer lees, een klank op 'n slag", 'teal'],
+    ['s2', 'Elke klank word duidelik voorgesê', 'gold'],
+    ['s3', 'Volg en skryf die letters', 'coral'],
+    ['s4', 'Klink woorde uit en voeg klanke saam', 'teal'],
+    ['s5', 'Lees saam met prentjie-stories', 'gold'],
+    ['s6', 'Sê rympies saam op die maat', 'coral'],
+    ['s7', 'Oefen met prettige speletjies', 'teal'],
+    ['s8', 'Ontmoet 40 vriende en versamel plakkers', 'gold'],
+  ];
+  const g = document.getElementById('gallery');
+  g.innerHTML = shots.map(([f, t, c]) =>
+    `<figure class="card ${c}" style="margin:0"><h3>${t}</h3><div class="shot"><img src="img/${f}.jpg" alt="${t}" loading="lazy"></div></figure>`
+  ).join('');
+  const step = () => (g.querySelector('.card')?.offsetWidth || 260) + 20;
+  document.getElementById('prev').addEventListener('click', () => g.scrollBy({left: -step(), behavior: 'smooth'}));
+  document.getElementById('next').addEventListener('click', () => g.scrollBy({left: step(), behavior: 'smooth'}));
+  g.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { g.scrollBy({left: step(), behavior: 'smooth'}); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { g.scrollBy({left: -step(), behavior: 'smooth'}); e.preventDefault(); }
+  });
+}
+</script>
+</body>
+</html>
